@@ -1,0 +1,20 @@
+[package]
+name = "cyberpunk2077_hook"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"] # This tells Rust to make a .dll
+
+[dependencies]
+hudhook = { version = "0.7", features = ["dx12"] }
+imgui = "0.12" # For drawing the UI
+log = "0.4" # Logging facade
+simplelog = "0.12" # File logger
+windows = { version = "0.58", features = ["Win32_Foundation", "Win32_System_LibraryLoader"] }
+
+[build-dependencies]
+winres = "0.1" # Useful if you need version info resources later
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static", "-C", "link-arg=/FORCE:MULTIPLE"]
