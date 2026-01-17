@@ -2,6 +2,9 @@
 
 A DX12 overlay hook for Cyberpunk 2077 using [hudhook](https://github.com/veeenu/hudhook) and imgui. Works via Proton/Wine on Linux.
 
+![Screenshot_20260117_202614](https://github.com/user-attachments/assets/ceb24574-bad7-4fcf-9a6f-3a82667cff2b)
+
+
 ## How It Works
 
 This DLL acts as a **DXGI proxy**. When placed in the game directory as `dxgi.dll`, Windows loads it instead of the system DXGI. The DLL:
